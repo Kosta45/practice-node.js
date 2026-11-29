@@ -1,6 +1,6 @@
 import type { Request, Response, NextFunction } from "express";
-import { ValidatorError } from "./ValidatorError";
-import { NewspostsServiceError } from "./NewspostsServiceError";
+import { ValidatorError } from "./ValidatorError.js";
+import { NewspostsServiceError } from "./NewspostsServiceError.js";
 import logger from "../logger.js";
 
 const errorHandler = (
