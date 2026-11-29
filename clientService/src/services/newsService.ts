@@ -1,3 +1,12 @@
+import type { NewsPost } from "../types/NewsPost";
+
+export type CreateNewsData = {
+  title: string;
+  text: string;
+  genre: "Politic" | "Business" | "Sport" | "Other";
+  isPrivate: boolean;
+};
+
 export async function getAll() {
   const response = await fetch("/api/newsposts/");
 
@@ -18,11 +27,14 @@ export async function getById(newsId: string) {
   return response.json();
 }
 
-export async function createNews(data: { title: string; text: string }) {
+export async function createNews(data: CreateNewsData): Promise<NewsPost> {
+  const token = localStorage.getItem("token");
+
   const response = await fetch(`/api/newsposts/`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
+      Authorization: token ?? "",
     },
     body: JSON.stringify(data),
   });
@@ -34,7 +46,7 @@ export async function createNews(data: { title: string; text: string }) {
   return response.json();
 }
 
-export async function deleteNews(id: string) {
+export async function deleteNews(id: number) {
   const response = await fetch(`/api/newsposts/${id}`, {
     method: "DELETE",
   });
@@ -47,7 +59,7 @@ export async function deleteNews(id: string) {
 }
 
 export async function updateNews(
-  id: string,
+  id: number,
   data: { title: string; text: string },
 ) {
   const response = await fetch(`/api/newsposts/${id}`, {
