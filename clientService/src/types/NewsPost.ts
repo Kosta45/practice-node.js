@@ -1,6 +1,10 @@
 export type NewsPost = {
-  id: string;
+  id: number;
   title: string;
   text: string;
   createDate: string;
+  author: {
+    id: number;
+    email: string;
+  };
 };
