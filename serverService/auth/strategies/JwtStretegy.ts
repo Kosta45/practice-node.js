@@ -4,8 +4,10 @@ import {
   type StrategyOptions,
   type VerifiedCallback,
 } from "passport-jwt";
+
 import type { JwtPayload } from "jsonwebtoken";
-import UserRepository from "../../users/UserRepository.js";
+import AppDataSource from "../../db/data-source.js";
+import { User } from "../../db/database/User.js";
 
 const JWT_SECRET = process.env.JWT_SECRET;
 
@@ -25,9 +27,13 @@ interface CustomPayload extends JwtPayload {
 
 const jwtStrategy = new Strategy(
   options,
-  (payload: CustomPayload, done: VerifiedCallback) => {
+  async (payload: CustomPayload, done: VerifiedCallback) => {
     try {
-      const user = UserRepository.getById(payload.userId);
+      const userRepository = AppDataSource.getRepository(User);
+
+      const user = await userRepository.findOneBy({
+        id: Number(payload.userId),
+      });
 
       if (!user) {
         return done(null, false);
@@ -35,7 +41,7 @@ const jwtStrategy = new Strategy(
 
       return done(null, user);
     } catch (error) {
-      return done(null, error);
+      return done(error);
     }
   },
 );
