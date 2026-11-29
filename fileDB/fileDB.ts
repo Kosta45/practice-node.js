@@ -40,7 +40,7 @@ class FileTable<T extends BaseEntity> {
         }
       }
 
-      return entity as T;
+      return entity as unknown as T;
     });
   }
 
