@@ -5,7 +5,7 @@ import type { NewsPost } from "../../types/NewsPost";
 import "./NewsPostPage.css";
 
 type NewsPostPageProps = {
-  handleDelete: (id: string) => Promise<void>;
+  handleDelete: (id: number) => Promise<void>;
 };
 
 function NewsPostPage({ handleDelete }: NewsPostPageProps) {
@@ -117,6 +117,7 @@ function NewsPostPage({ handleDelete }: NewsPostPageProps) {
             <time dateTime={post.createDate}>
               {new Date(post.createDate).toLocaleDateString()}
             </time>
+            <p className="card-author">Author: {post.author.email}</p>
 
             <div className="news-details__actions">
               <button type="button" onClick={() => setIsEditing(true)}>

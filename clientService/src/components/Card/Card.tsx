@@ -4,7 +4,7 @@ import "./Card.css";
 
 type NewsCardProps = {
   post: NewsPost;
-  handleDelete: (id: string) => Promise<void>;
+  handleDelete: (id: number) => Promise<void>;
 };
 
 function Card({ post, handleDelete }: NewsCardProps) {
@@ -21,6 +21,7 @@ function Card({ post, handleDelete }: NewsCardProps) {
           <time className="card__date" dateTime={post.createDate}>
             {formattedDate}
           </time>
+          <p className="card-author">Author: {post.author.email}</p>
         </div>
       </Link>
 
