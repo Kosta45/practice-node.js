@@ -1,36 +1,118 @@
-import NewspostsRepository from "./NewspostsRepository";
+// import NewspostsRepository from "./NewspostsRepository";
+// import newspostValidator from "./validator/newspostValidator.js";
+// import { ValidatorError } from "./errors/ValidatorError.js";
+// import { NewspostsServiceError } from "./errors/NewspostsServiceError.js";
+
+// import type {
+//   CreateNewPost,
+//   UpdateNewPost,
+// } from "../fileDB/interfaces/NewPost";
+
+// type PaginationParams = {
+//   page: number;
+//   size: number;
+// };
+
+// class NewspostsService {
+//   getAll(params: PaginationParams) {
+//     try {
+//       return NewspostsRepository.getAll(params);
+//     } catch (err) {
+//       throw new NewspostsServiceError("Failed to get newsposts");
+//     }
+//   }
+
+//   getById(id: string) {
+//     try {
+//       return NewspostsRepository.getById(id);
+//     } catch (error) {
+//       throw new NewspostsServiceError("Failed to get newspost by ID");
+//     }
+//   }
+
+//   create(data: CreateNewPost) {
+//     try {
+//       const isValid = newspostValidator.create(data);
+
+//       if (!isValid) {
+//         throw new ValidatorError("Invalid newspost data");
+//       }
+
+//       return NewspostsRepository.create(data);
+//     } catch (err) {
+//       if (err instanceof ValidatorError) {
+//         throw err;
+//       }
+
+//       throw new NewspostsServiceError("Failed to create newspost");
+//     }
+//   }
+
+//   update(id: string, data: UpdateNewPost) {
+//     try {
+//       const isValid = newspostValidator.update(data);
+
+//       if (!isValid) {
+//         console.log(newspostValidator.update.errors);
+//         throw new ValidatorError("Invalid newspost data");
+//       }
+
+//       return NewspostsRepository.update(id, data);
+//     } catch (err) {
+//       if (err instanceof ValidatorError) {
+//         throw err;
+//       }
+
+//       throw new NewspostsServiceError("Failed to update newspost");
+//     }
+//   }
+
+//   delete(id: string) {
+//     try {
+//       return NewspostsRepository.delete(id);
+//     } catch (err) {
+//       throw new NewspostsServiceError("Failed to delete newspost");
+//     }
+//   }
+// }
+
+// export default new NewspostsService();
+
+import NewspostsRepository from "./NewspostsRepository.js";
 import newspostValidator from "./validator/newspostValidator.js";
 import { ValidatorError } from "./errors/ValidatorError.js";
 import { NewspostsServiceError } from "./errors/NewspostsServiceError.js";
-
-import type {
-  CreateNewPost,
-  UpdateNewPost,
-} from "../fileDB/interfaces/NewPost";
 
 type PaginationParams = {
   page: number;
   size: number;
 };
 
+type CreateNewPost = {
+  title: string;
+  text: string;
+};
+
+type UpdateNewPost = Partial<CreateNewPost>;
+
 class NewspostsService {
-  getAll(params: PaginationParams) {
+  async getAll(params: PaginationParams) {
     try {
-      return NewspostsRepository.getAll(params);
+      return await NewspostsRepository.getAll(params);
     } catch (err) {
       throw new NewspostsServiceError("Failed to get newsposts");
     }
   }
 
-  getById(id: string) {
+  async getById(id: number) {
     try {
-      return NewspostsRepository.getById(id);
+      return await NewspostsRepository.getById(id);
     } catch (error) {
       throw new NewspostsServiceError("Failed to get newspost by ID");
     }
   }
 
-  create(data: CreateNewPost) {
+  async create(data: CreateNewPost, userId: number) {
     try {
       const isValid = newspostValidator.create(data);
 
@@ -38,7 +120,7 @@ class NewspostsService {
         throw new ValidatorError("Invalid newspost data");
       }
 
-      return NewspostsRepository.create(data);
+      return await NewspostsRepository.create(data, userId);
     } catch (err) {
       if (err instanceof ValidatorError) {
         throw err;
@@ -48,7 +130,7 @@ class NewspostsService {
     }
   }
 
-  update(id: string, data: UpdateNewPost) {
+  async update(id: number, data: UpdateNewPost) {
     try {
       const isValid = newspostValidator.update(data);
 
@@ -57,7 +139,7 @@ class NewspostsService {
         throw new ValidatorError("Invalid newspost data");
       }
 
-      return NewspostsRepository.update(id, data);
+      return await NewspostsRepository.update(id, data);
     } catch (err) {
       if (err instanceof ValidatorError) {
         throw err;
@@ -67,9 +149,9 @@ class NewspostsService {
     }
   }
 
-  delete(id: string) {
+  async delete(id: number) {
     try {
-      return NewspostsRepository.delete(id);
+      return await NewspostsRepository.delete(id);
     } catch (err) {
       throw new NewspostsServiceError("Failed to delete newspost");
     }
