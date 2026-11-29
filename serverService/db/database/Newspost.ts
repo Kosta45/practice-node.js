@@ -1,0 +1,28 @@
+import { Entity, PrimaryGeneratedColumn, Column, ManyToOne } from "typeorm";
+import { User } from "./User.js";
+
+export type NewsGenre = "Politic" | "Business" | "Sport" | "Other";
+
+@Entity("newsPosts")
+export class Newspost {
+  @PrimaryGeneratedColumn()
+  id!: number;
+
+  @Column({ type: "varchar", length: 50 })
+  title!: string;
+
+  @Column({ type: "varchar", length: 256 })
+  text!: string;
+
+  @Column({
+    type: "enum",
+    enum: ["Politic", "Business", "Sport", "Other"],
+  })
+  genre!: NewsGenre;
+
+  @Column({ type: "boolean", default: false })
+  isPrivate!: boolean;
+
+  @ManyToOne(() => User, (user) => user.newsposts, { nullable: false })
+  author!: User;
+}
