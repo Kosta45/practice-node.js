@@ -2,11 +2,12 @@ import type { NewsPost } from "../../types/NewsPost";
 
 import Card from "../../components/Card/Card";
 import "./Home.css";
+import type { CreateNewsData } from "../../services/newsService";
 
 type HomeProps = {
   postsData: NewsPost[];
-  handleCreate: (data: { title: string; text: string }) => Promise<void>;
-  handleDelete: (id: string) => Promise<void>;
+  handleCreate: (data: CreateNewsData) => Promise<void>;
+  handleDelete: (id: number) => Promise<void>;
 };
 
 function Home({ postsData, handleDelete }: HomeProps) {

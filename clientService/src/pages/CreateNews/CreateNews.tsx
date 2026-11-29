@@ -2,9 +2,10 @@ import CreatePostForm from "../../components/CreatePostForm/CreatePostForm";
 import { Link } from "react-router";
 
 import "./CreateNews.css";
+import type { CreateNewsData } from "../../services/newsService";
 
 type CreateNewsProps = {
-  handleCreate: (data: { title: string; text: string }) => Promise<void>;
+  handleCreate: (data: CreateNewsData) => Promise<void>;
 };
 
 function CreateNews({ handleCreate }: CreateNewsProps) {
