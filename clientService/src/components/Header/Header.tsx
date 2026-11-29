@@ -14,6 +14,10 @@ function Header() {
         </NavLink>
 
         <NavLink to="/create">Create News</NavLink>
+
+        <NavLink to="/login" end>
+          Login
+        </NavLink>
       </nav>
     </header>
   );
