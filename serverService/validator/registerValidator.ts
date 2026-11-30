@@ -1,8 +1,8 @@
-import Ajv from "ajv";
+import { Ajv } from "ajv";
 import addFormats from "ajv-formats";
 
 const ajv = new Ajv();
-addFormats(ajv);
+addFormats.default(ajv);
 
 const registerSchema = {
   type: "object",
