@@ -8,7 +8,7 @@ export class Newspost {
   @PrimaryGeneratedColumn()
   id!: number;
 
-  @Column({ type: "varchar", length: 50 })
+  @Column({ name: "header", type: "varchar", length: 50 })
   title!: string;
 
   @Column({ type: "varchar", length: 256 })
@@ -25,4 +25,7 @@ export class Newspost {
 
   @ManyToOne(() => User, (user) => user.newsposts, { nullable: false })
   author!: User;
+
+  @Column({ type: "boolean", default: false })
+  deleted!: boolean;
 }

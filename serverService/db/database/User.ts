@@ -14,4 +14,7 @@ export class User {
 
   @OneToMany(() => Newspost, (newspost) => newspost.author)
   newsposts!: Newspost[];
+
+  @Column({ type: "boolean", default: false })
+  deleted!: boolean;
 }
