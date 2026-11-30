@@ -23,6 +23,7 @@ class NewspostsService {
     try {
       return await NewspostsRepository.getAll(params);
     } catch (err) {
+      console.log(err);
       throw new NewspostsServiceError("Failed to get newsposts");
     }
   }
@@ -30,7 +31,8 @@ class NewspostsService {
   async getById(id: number) {
     try {
       return await NewspostsRepository.getById(id);
-    } catch (error) {
+    } catch (err) {
+      console.log(err);
       throw new NewspostsServiceError("Failed to get newspost by ID");
     }
   }
@@ -76,6 +78,7 @@ class NewspostsService {
     try {
       return await NewspostsRepository.delete(id);
     } catch (err) {
+      console.log(err);
       throw new NewspostsServiceError("Failed to delete newspost");
     }
   }
