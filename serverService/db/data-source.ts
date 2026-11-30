@@ -22,6 +22,8 @@ const AppDataSource = new DataSource({
   synchronize: false,
   logging: true,
   entities: [User, Newspost],
+  migrations: ["db/migrations/*.ts"],
+  migrationsTableName: "migrations",
 });
 
 export default AppDataSource;
