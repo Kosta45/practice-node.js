@@ -1,4 +1,10 @@
-import { Entity, PrimaryGeneratedColumn, Column, ManyToOne } from "typeorm";
+import {
+  Entity,
+  PrimaryGeneratedColumn,
+  Column,
+  ManyToOne,
+  type Relation,
+} from "typeorm";
 import { User } from "./User.js";
 
 export type NewsGenre = "Politic" | "Business" | "Sport" | "Other";
@@ -24,7 +30,7 @@ export class Newspost {
   isPrivate!: boolean;
 
   @ManyToOne(() => User, (user) => user.newsposts, { nullable: false })
-  author!: User;
+  author!: Relation<User>;
 
   @Column({ type: "boolean", default: false })
   deleted!: boolean;

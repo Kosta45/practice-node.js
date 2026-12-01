@@ -1,4 +1,10 @@
-import { Entity, PrimaryGeneratedColumn, Column, OneToMany } from "typeorm";
+import {
+  Entity,
+  PrimaryGeneratedColumn,
+  Column,
+  OneToMany,
+  type Relation,
+} from "typeorm";
 import { Newspost } from "./Newspost.js";
 
 @Entity("users")
@@ -13,7 +19,7 @@ export class User {
   password!: string;
 
   @OneToMany(() => Newspost, (newspost) => newspost.author)
-  newsposts!: Newspost[];
+  newsposts!: Relation<Newspost[]>;
 
   @Column({ type: "boolean", default: false })
   deleted!: boolean;
