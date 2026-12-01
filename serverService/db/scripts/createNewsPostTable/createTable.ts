@@ -11,7 +11,7 @@ const createTable = async () => {
     `);
 
     await pool.query(`
-      CREATE TABLE IF NOT EXISTS newsPosts (
+      CREATE TABLE IF NOT EXISTS "newsPosts" (
         id SERIAL PRIMARY KEY,
         title TEXT NOT NULL,
         text TEXT NOT NULL,
