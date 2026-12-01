@@ -14,11 +14,10 @@ const requiredEnv = (name: string): string => {
 
 const AppDataSource = new DataSource({
   type: "postgres",
-  host: requiredEnv("DB_HOST"),
-  port: Number(requiredEnv("DB_PORT")),
-  username: requiredEnv("DB_USER"),
-  password: requiredEnv("DB_PASSWORD"),
-  database: requiredEnv("DB_NAME"),
+  url: requiredEnv("DATABASE_URL"),
+  ssl: {
+    rejectUnauthorized: false,
+  },
   synchronize: false,
   logging: true,
   entities: [User, Newspost],
