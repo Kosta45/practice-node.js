@@ -8,7 +8,7 @@ type NewsCardProps = {
 };
 
 function Card({ post, handleDelete }: NewsCardProps) {
-  const formattedDate = new Date(post.createDate).toLocaleDateString();
+  const formattedDate = new Date(post.createdAt).toLocaleDateString();
 
   return (
     <article className="card">
@@ -18,7 +18,7 @@ function Card({ post, handleDelete }: NewsCardProps) {
 
           <p className="card__text">{post.text}</p>
 
-          <time className="card__date" dateTime={post.createDate}>
+          <time className="card__date" dateTime={formattedDate}>
             {formattedDate}
           </time>
           <p className="card-author">Author: {post.author.email}</p>

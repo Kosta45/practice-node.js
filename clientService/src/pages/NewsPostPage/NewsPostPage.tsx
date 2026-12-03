@@ -114,8 +114,8 @@ function NewsPostPage({ handleDelete }: NewsPostPageProps) {
             <h1>{post.title}</h1>
             <p className="news-details__text">{post.text}</p>
 
-            <time dateTime={post.createDate}>
-              {new Date(post.createDate).toLocaleDateString()}
+            <time dateTime={post.createdAt}>
+              {new Date(post.createdAt).toLocaleDateString()}
             </time>
             <p className="card-author">Author: {post.author.email}</p>
 

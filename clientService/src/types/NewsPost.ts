@@ -2,7 +2,7 @@ export type NewsPost = {
   id: number;
   title: string;
   text: string;
-  createDate: string;
+  createdAt: string;
   author: {
     id: number;
     email: string;
