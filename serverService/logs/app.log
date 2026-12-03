@@ -1055,3 +1055,11 @@
 {"level":"info","message":"Incoming request","method":"GET","timestamp":"2026-12-03T12:59:14.428Z","url":"/.well-known/appspecific/com.chrome.devtools.json"}
 {"level":"info","message":"Incoming request","method":"GET","timestamp":"2026-12-03T12:59:14.802Z","url":"/.well-known/appspecific/com.chrome.devtools.json"}
 {"level":"info","message":"Incoming request","method":"POST","timestamp":"2026-12-03T12:59:18.401Z","url":"/auth/register"}
+{"level":"info","message":"Incoming request","method":"GET","timestamp":"2026-12-03T13:00:50.780Z","url":"/"}
+{"level":"info","message":"Incoming request","method":"GET","timestamp":"2026-12-03T13:00:50.807Z","url":"/.well-known/appspecific/com.chrome.devtools.json"}
+{"level":"info","message":"Incoming request","method":"GET","timestamp":"2026-12-03T13:00:50.813Z","url":"/assets/index-DvmMQc3t.js"}
+{"level":"info","message":"Incoming request","method":"GET","timestamp":"2026-12-03T13:00:50.816Z","url":"/assets/index-yN0AsN_p.css"}
+{"level":"info","message":"Incoming request","method":"GET","timestamp":"2026-12-03T13:00:50.865Z","url":"/api/newsposts/"}
+{"level":"info","message":"Incoming request","method":"GET","timestamp":"2026-12-03T13:00:50.866Z","url":"/.well-known/appspecific/com.chrome.devtools.json"}
+{"level":"info","message":"Incoming request","method":"GET","timestamp":"2026-12-03T13:00:50.982Z","url":"/favicon.svg"}
+{"level":"error","message":"Failed to get newsposts","stack":"NewspostsServiceError: Failed to get newsposts\n    at NewspostsService.getAll (D:\\IT-learning\\DanIT\\node.js\\homeworks\\homework-2\\serverService\\NewspostsService.ts:27:13)\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at async <anonymous> (D:\\IT-learning\\DanIT\\node.js\\homeworks\\homework-2\\serverService\\index.ts:91:21)","timestamp":"2026-12-03T13:00:51.009Z"}
