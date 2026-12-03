@@ -4,6 +4,7 @@ import {
   Column,
   ManyToOne,
   type Relation,
+  CreateDateColumn,
 } from "typeorm";
 import { User } from "./User.js";
 
@@ -19,6 +20,9 @@ export class Newspost {
 
   @Column({ type: "varchar", length: 256 })
   text!: string;
+
+  @CreateDateColumn()
+  createdAt!: Date;
 
   @Column({
     type: "enum",
