@@ -19,9 +19,7 @@ const insert = async () => {
     }
 
     const result = await pool.query(
-      `INSERT INTO "newsPosts" (id, header, text)
-VALUES ($1, $2, $3)
-RETURNING *`,
+      `INSERT INTO "newsPosts" (id, header, text) VALUES ($1, $2, $3) RETURNING *`,
       [postContent.id, postContent.title, postContent.text, createdDate],
     );
 
