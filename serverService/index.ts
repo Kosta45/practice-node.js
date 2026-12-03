@@ -49,7 +49,7 @@ const port = Number(process.env.PORT) || 8000;
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const clientPath = path.resolve(__dirname, "../../clientService/dist");
+const clientPath = path.resolve(__dirname, "../clientService/dist");
 
 // Static frontend
 app.use(express.static(clientPath));

@@ -2,8 +2,6 @@ import pool from "../../pool.js";
 
 const insert = async () => {
   try {
-    const createdDate = new Date();
-
     const postContent = {
       id: process.argv.find((arg) => arg.startsWith("--id="))?.split("=")[1],
       title: process.argv

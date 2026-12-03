@@ -22,22 +22,32 @@ class NewspostsRepository {
   private userRepository = AppDataSource.getRepository(User);
 
   async getAll(params: PaginationParams) {
-    return this.newspostRepository
+    const posts = await this.newspostRepository
       .createQueryBuilder("newspost")
       .leftJoin("newspost.author", "author")
       .addSelect(["author.id", "author.email"])
+      .orderBy("newspost.createdAt", "DESC")
+      .addOrderBy("newspost.id", "DESC")
       .skip(params.page * params.size)
       .take(params.size)
       .getMany();
+
+    console.log(posts[0]);
+
+    return posts;
   }
 
   async getById(id: number) {
-    return this.newspostRepository
+    const post = await this.newspostRepository
       .createQueryBuilder("newspost")
       .leftJoin("newspost.author", "author")
       .addSelect(["author.id", "author.email"])
       .where("newspost.id = :id", { id })
       .getOne();
+
+    console.log("POST FROM DATABASE:", post);
+
+    return post;
   }
 
   async create(data: CreateNewPost, userId: number) {
