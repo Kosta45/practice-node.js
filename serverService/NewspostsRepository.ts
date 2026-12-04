@@ -22,17 +22,39 @@ class NewspostsRepository {
   private userRepository = AppDataSource.getRepository(User);
 
   async getAll(params: PaginationParams) {
-    const posts = await this.newspostRepository
-      .createQueryBuilder("newspost")
-      .leftJoin(User, "author", '"author"."id" = "newspost"."authorId"')
-      .addSelect(["author.id", "author.email"])
-      .orderBy("newspost.createdAt", "DESC")
-      .addOrderBy("newspost.id", "DESC")
-      .skip(params.page * params.size)
-      .take(params.size)
-      .getMany();
+    // const posts = await this.newspostRepository
+    //   .createQueryBuilder("newspost")
+    //   .leftJoin(User, "author", `"author"."id" = "newspost"."authorId"`)
+    //   .addSelect(["author.id", "author.email"])
+    //   .orderBy(`newspost.createdAt`, "DESC")
+    //   .addOrderBy("newspost.id", "DESC")
+    //   .skip(params.page * params.size)
+    //   .take(params.size)
+    //   .getMany();
 
-    console.log(posts[0]);
+    // console.log(posts[0]);
+
+    const posts = await AppDataSource.query(
+      `
+    SELECT
+      n.id,
+      n."header" AS title,
+      n.text,
+      n."createdAt",
+      n.genre,
+      n."isPrivate",
+      n.deleted,
+      json_build_object(
+        'id', u.id,
+        'email', u.email
+      ) AS author
+    FROM "newsPosts" n
+    LEFT JOIN "users" u ON u.id = n."authorId"
+    ORDER BY n."createdAt" DESC, n.id DESC
+    LIMIT $1 OFFSET $2
+    `,
+      [params.size, params.page * params.size],
+    );
 
     return posts;
   }

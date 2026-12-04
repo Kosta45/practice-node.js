@@ -3,6 +3,7 @@ import swaggerAutogen from "swagger-autogen";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { readFile } from "node:fs/promises";
+import fs, { readFileSync } from "node:fs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -21,6 +22,13 @@ const doc = {
   },
   host: `localhost:${process.env.PORT ?? 8000}`,
   schemes: ["http"],
+  securityDefenition: {
+    bearerAuth: {
+      type: "apiKey",
+      in: "header",
+      name: "Authorization",
+    },
+  },
   consumes: ["application/json"],
   produces: ["application/json"],
 };
@@ -28,7 +36,7 @@ const doc = {
 export const generateSwagger = async () => {
   await swagger(outputFile, endpointsFiles, doc);
 
-  const content = await readFile(outputFile, "utf-8");
+  const content = await readFileSync(outputFile, "utf-8");
 
   return JSON.parse(content);
 };

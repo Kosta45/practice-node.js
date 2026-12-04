@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "nodemon --ignore swagger-output.json --exec tsx index.ts",
+    "dev": "nodemon --exec tsx index.ts",
+    "dev:swagger": "nodemon --ignore swagger-output.json --exec tsx index.ts",
     "createNewsPostTable": "tsx db/scripts/createNewsPostTable/createTable.ts",
     "createVideoTable": "tsx db/scripts/createVideoTable/createTable.ts",
     "getAllNewsPost": "tsx db/scripts/createNewsPostTable/getAll.ts",
