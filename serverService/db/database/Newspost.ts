@@ -5,6 +5,7 @@ import {
   ManyToOne,
   type Relation,
   CreateDateColumn,
+  JoinColumn,
 } from "typeorm";
 import { User } from "./User.js";
 
@@ -34,6 +35,7 @@ export class Newspost {
   isPrivate!: boolean;
 
   @ManyToOne(() => User, (user) => user.newsposts, { nullable: false })
+  @JoinColumn({ name: "authorId" })
   author!: Relation<User>;
 
   @Column({ type: "boolean", default: false })

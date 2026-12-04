@@ -1,10 +1,14 @@
 import "dotenv/config";
+import { Newspost } from "./db/database/Newspost.js";
 
 import express, {
   type NextFunction,
   type Request,
   type Response,
 } from "express";
+
+import swaggerUi from "swagger-ui-express";
+import { generateSwagger } from "./config/swagger.js";
 
 import logger from "./logger.js";
 import path from "node:path";
@@ -206,20 +210,45 @@ app.get(
   UserController.getUser,
 );
 
-// React Router fallback
-app.get("/{*splat}", (req: Request, res: Response) => {
-  res.sendFile(path.join(clientPath, "index.html"));
-});
-
-// Error handler
-app.use(errorHandler);
-
 // Initialize database and start server
 const startServer = async () => {
   try {
     await AppDataSource.initialize();
 
+    const metadata = AppDataSource.getMetadata(Newspost);
+
+    console.log(
+      JSON.stringify(
+        metadata.relations.map((relation) => ({
+          propertyName: relation.propertyName,
+          propertyPath: relation.propertyPath,
+          joinColumns: relation.joinColumns.map((column) => ({
+            databaseName: column.databaseName,
+            referencedColumn: column.referencedColumn?.databaseName,
+          })),
+        })),
+        null,
+        2,
+      ),
+    );
+
     console.log("Database connected successfully!");
+
+    // Generate Swagger documentation
+    const swaggerDocument = await generateSwagger();
+
+    app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerDocument));
+
+    console.log("Swagger documentation generated!");
+
+    // React Router fallback
+    app.get("/{*splat}", (req: Request, res: Response) => {
+      /* #swagger.ignore = true */
+      res.sendFile(path.join(clientPath, "index.html"));
+    });
+
+    // Error handler
+    app.use(errorHandler);
 
     app.listen(port, host, () => {
       console.log(`Server listening on ${host}:${port}`);

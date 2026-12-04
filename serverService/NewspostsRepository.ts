@@ -24,7 +24,7 @@ class NewspostsRepository {
   async getAll(params: PaginationParams) {
     const posts = await this.newspostRepository
       .createQueryBuilder("newspost")
-      .leftJoin("newspost.author", "author")
+      .leftJoin(User, "author", '"author"."id" = "newspost"."authorId"')
       .addSelect(["author.id", "author.email"])
       .orderBy("newspost.createdAt", "DESC")
       .addOrderBy("newspost.id", "DESC")
