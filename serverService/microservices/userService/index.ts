@@ -12,9 +12,27 @@ app.post("/users/create", async (req: Request, res: Response) => {
   try {
     const { name, email } = req.body;
 
-    if (!name || !email) {
+    if (typeof name !== "string" || typeof email !== "string") {
       return res.status(400).json({
-        message: "Name and email are required",
+        message: "Name and email must be strings",
+      });
+    }
+
+    const normalizedName = name.trim();
+    const normalizedEmail = email.trim().toLowerCase();
+
+    if (normalizedName.length < 2 || normalizedName.length > 50) {
+      return res.status(400).json({
+        message: "Name must be between 2 and 50 characters",
+      });
+    }
+
+    if (
+      normalizedEmail.length > 254 ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)
+    ) {
+      return res.status(400).json({
+        message: "Invalid email address",
       });
     }
 
@@ -22,8 +40,8 @@ app.post("/users/create", async (req: Request, res: Response) => {
 
     const user = {
       id,
-      name,
-      email,
+      name: normalizedName,
+      email: normalizedEmail,
       createdAt: new Date().toISOString(),
     };
 
