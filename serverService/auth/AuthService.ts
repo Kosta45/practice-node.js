@@ -26,11 +26,13 @@ export class AuthService {
       throw new Error("Passwords do not match.");
     }
 
-    if (!registerValidation({ email, password, confirmPassword })) {
+    const normalizedEmail = email.trim().toLowerCase();
+
+    if (
+      !registerValidation({ email: normalizedEmail, password, confirmPassword })
+    ) {
       throw new Error("Password or email is invalid.");
     }
-
-    const normalizedEmail = email.trim().toLowerCase();
 
     const existingUser = await this.userRepository.findOneBy({
       email: normalizedEmail,

@@ -5,8 +5,8 @@ const ajv = new Ajv();
 const newspostSchema = {
   type: "object",
   properties: {
-    title: { type: "string", maxLength: 50 },
-    text: { type: "string", maxLength: 256 },
+    title: { type: "string", maxLength: 50, minLength: 3 },
+    text: { type: "string", maxLength: 256, minLength: 21 },
     genre: {
       type: "string",
       enum: ["Politic", "Business", "Sport", "Other"],
@@ -20,8 +20,8 @@ const newspostSchema = {
 const updateNewspostSchema = {
   type: "object",
   properties: {
-    title: { type: "string", maxLength: 50 },
-    text: { type: "string", maxLength: 256 },
+    title: { type: "string", maxLength: 50, minLength: 3 },
+    text: { type: "string", maxLength: 256, minLength: 21 },
     genre: {
       type: "string",
       enum: ["Politic", "Business", "Sport", "Other"],
