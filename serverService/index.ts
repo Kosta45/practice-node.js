@@ -6,9 +6,6 @@ import express, {
   type Response,
 } from "express";
 
-import swaggerUi from "swagger-ui-express";
-import { generateSwagger } from "./config/swagger.js";
-
 import logger from "./logger.js";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -209,26 +206,10 @@ app.get(
   UserController.getUser,
 );
 
-// React Router fallback
-// app.get("/{*splat}", (req: Request, res: Response) => {
-//   res.sendFile(path.join(clientPath, "index.html"));
-// });
-
-// Error handler
-// app.use(errorHandler);
-
 // Initialize database and start server
 const startServer = async () => {
   try {
     await AppDataSource.initialize();
-
-    console.log("Database connected successfully!");
-
-    const swaggerDocument = await generateSwagger();
-
-    app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerDocument));
-
-    console.log("Swagger documentation generated!");
 
     // React Router fallback
     app.get("/{*splat}", (req: Request, res: Response) => {
