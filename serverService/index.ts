@@ -7,9 +7,6 @@ import express, {
   type Response,
 } from "express";
 
-import swaggerUi from "swagger-ui-express";
-import { generateSwagger } from "./config/swagger.js";
-
 import logger from "./logger.js";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -25,6 +22,9 @@ import jwtStrategy from "./auth/strategies/JwtStretegy.js";
 import UserController from "./controllers/UserController.js";
 
 import AppDataSource from "./db/data-source.js";
+
+import swaggerUi from "swagger-ui-express";
+import { generateSwagger } from "./config/swagger.js";
 
 const app = express();
 
