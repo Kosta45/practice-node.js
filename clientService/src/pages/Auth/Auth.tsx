@@ -51,10 +51,6 @@ function Auth() {
     } finally {
       setIsLoading(false);
     }
-
-    console.log({ email, password });
-
-    // Здесь подключим Login / Register через Backend
   };
 
   const toggleAuthMode = () => {
