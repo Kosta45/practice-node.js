@@ -8,7 +8,7 @@ import logger from "./logger.js";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import NewspostsService from "./NewspostsService.js";
+import NewspostsService from "./services/NewspostsService.js";
 import errorHandler from "./errors/errorHandler.js";
 import { NewspostsServiceError } from "./errors/NewspostsServiceError.js";
 
