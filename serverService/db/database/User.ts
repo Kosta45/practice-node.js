@@ -7,6 +7,8 @@ import {
 } from "typeorm";
 import { Newspost } from "./Newspost.js";
 
+export type NotificationChannel = "log" | "alert";
+
 @Entity("users")
 export class User {
   @PrimaryGeneratedColumn()
@@ -23,4 +25,14 @@ export class User {
 
   @Column({ type: "boolean", default: false })
   deleted!: boolean;
+
+  @Column({ type: "boolean", default: false })
+  sendNotification!: boolean;
+
+  @Column({
+    type: "varchar",
+    length: 10,
+    default: "log",
+  })
+  notificationChannel!: NotificationChannel;
 }
