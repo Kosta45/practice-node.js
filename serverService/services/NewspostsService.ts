@@ -1,8 +1,9 @@
-import NewspostsRepository from "./NewspostsRepository.js";
-import newspostValidator from "./validator/newspostValidator.js";
-import { ValidatorError } from "./errors/ValidatorError.js";
-import { NewspostsServiceError } from "./errors/NewspostsServiceError.js";
-import { type NewsGenre } from "./db/database/Newspost.js";
+import NewspostsRepository from "../NewspostsRepository.js";
+import newspostValidator from "../validator/newspostValidator.js";
+import { ValidatorError } from "../errors/ValidatorError.js";
+import { NewspostsServiceError } from "../errors/NewspostsServiceError.js";
+import { type NewsGenre } from "../db/database/Newspost.js";
+import NotificationService from "../services/NotificationService.js";
 
 type PaginationParams = {
   page: number;
@@ -45,9 +46,26 @@ class NewspostsService {
         throw new ValidatorError("Invalid newspost data");
       }
 
-      return await NewspostsRepository.create(data, userId);
+      const newPost = await NewspostsRepository.create(data, userId);
+
+      try {
+        if (!newPost) {
+          throw new NewspostsServiceError(
+            "Failed to retrieve created newspost",
+          );
+        }
+
+        await NotificationService.notifyNewPost(newPost);
+      } catch (error) {
+        console.error("Failed to send notifications:", error);
+      }
+
+      return newPost;
     } catch (err) {
-      if (err instanceof ValidatorError) {
+      if (
+        err instanceof ValidatorError ||
+        err instanceof NewspostsServiceError
+      ) {
         throw err;
       }
 
