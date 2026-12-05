@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Routes, Route } from "react-router";
 import Home from "./pages/Home/Home";
 import Header from "./components/Header/Header";
+import { socket, connectSocket, disconnectSocket } from "./services/socket";
 
 import {
   createNews,
@@ -36,6 +37,39 @@ function App() {
 
   useEffect(() => {
     getData();
+  }, []);
+
+  useEffect(() => {
+    const token = localStorage.getItem("token");
+
+    if (!token) return;
+
+    const handleNewPost = (notification: {
+      title: string;
+      text: string;
+      link: string;
+      channel: "log" | "alert";
+    }) => {
+      if (notification.channel === "log") {
+        console.log("New notification:", {
+          title: notification.title,
+          text: notification.text,
+          link: notification.link,
+        });
+      }
+
+      if (notification.channel === "alert") {
+        window.alert(notification.title);
+      }
+    };
+
+    socket.on("new-post", handleNewPost);
+    connectSocket();
+
+    return () => {
+      socket.off("new-post", handleNewPost);
+      disconnectSocket();
+    };
   }, []);
 
   return (
