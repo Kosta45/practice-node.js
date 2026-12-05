@@ -14,14 +14,17 @@ const requiredEnv = (name: string): string => {
 
 const AppDataSource = new DataSource({
   type: "postgres",
-  url: requiredEnv("DATABASE_URL"),
+  url:
+    process.env.NODE_ENV === "test"
+      ? requiredEnv("TEST_DATABASE_URL")
+      : requiredEnv("DATABASE_URL"),
   ssl: {
     rejectUnauthorized: false,
   },
   synchronize: false,
   logging: true,
   entities: [User, Newspost],
-  migrations: ["db/migrations/*.ts"],
+  migrations: process.env.NODE_ENV === "test" ? [] : ["db/migrations/*.ts"],
   migrationsTableName: "migrations",
 });
 
